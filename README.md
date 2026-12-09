@@ -54,3 +54,4 @@ Test Evidence
 Pull Request Documentation
 Author
 GitHub Copilot Agentic SDLC Capstone Project
+Capstone project completed using GitHub Copilot Agent Mode.
