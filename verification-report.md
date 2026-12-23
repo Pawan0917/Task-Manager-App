@@ -1,127 +1,96 @@
-# Task Manager Verification Report
+﻿# Task Manager Verification Report
 
 ## 1. Verification Summary
 
-The Task Manager implementation was verified against `requirements.md` and the approved architecture, review, implementation, peer-review, test, lint, and build evidence.
+Verification was performed against requirements.md, architecture.md, design-review.md, impl-plan.md, review-report.md, src/App.jsx, src/App.test.jsx, src/App.css, src/index.css, vite.config.js, and package.json.
 
-### Overall result
+### Proposed status
 
-- Automated tests: **15 passed, 0 failed**
-- ESLint: **Passed**
-- Production build: **Passed**
-- Functional requirement coverage: **FR-1 through FR-6 implemented**
-- NFR-1 responsive layout: **Implemented and visually/size checked**
-- NFR-2 stability: **Input validation passes; unexpected-render fallback remains a follow-up**
-- NFR-3: **No additional requirements were defined**
+**Pass with known limitations**
 
-## 2. Unit and Integration Test Results
+The functional workflows and required automated/build checks pass. The remaining NFR-2 Error Boundary and confirm-API exception-handling items are unresolved implementation hardening gaps, not acceptance failures established for the browser and test evidence in this run.
 
-- **Total Tests:** 15
-- **Passed:** 15
-- **Failed:** 0
-- **Test Files:** 1
-- **Test Environment:** Vitest 5.1.2 with jsdom
-- **UI Testing:** React Testing Library and `@testing-library/user-event`
+### Human-Approved Baseline Decision
 
-The suite is primarily an integration suite that renders `App` and verifies behavior through accessible controls. The title validation logic is exercised through the UI and therefore verifies both logic and React state behavior.
+**Human decision:** Accepted with known limitations
 
-### Covered scenarios
+The human reviewer accepts the following unresolved
+limitations for the current Task Manager Agentic SDLC
+Capstone baseline:
 
-| Scenario | Result |
-|---|---|
-| Add and trim task; newest-first ordering | Pass |
-| Empty and whitespace-only validation | Pass |
-| Duplicate validation with mixed case and whitespace | Pass |
-| Exactly 100-character title | Pass |
-| 101-character title rejection | Pass |
-| Validation-message clearing after success | Pass |
-| Complete task | Pass |
-| Confirmed delete | Pass |
-| Canceled delete | Pass |
-| All Tasks default/filter | Pass |
-| Active Tasks filter | Pass |
-| Completed Tasks filter | Pass |
-| All Tasks empty state | Pass |
-| Active Tasks empty state | Pass |
-| Completed Tasks empty state | Pass |
+1. Missing application-level React Error Boundary.
+2. Missing exception handling around `window.confirm`.
 
-## 3. Functional Requirement Verification
+**Rationale:**
+The primary objective of this capstone is to demonstrate
+the complete GitHub Copilot Agentic SDLC workflow.
 
-| Requirement | Verification | Status |
-|---|---|---|
-| FR-1 Add a task | Input submission, trimming, 100-character boundary, duplicate checks, active status, newest-first insertion, and input clearing are implemented and tested. | Pass |
-| FR-2 View tasks | Tasks render vertically with title and status. Filter-specific empty states are implemented. | Pass |
-| FR-3 Complete a task | Active tasks expose Complete. Completion updates the task to completed and removes the completion action. | Pass |
-| FR-4 Delete a task | `window.confirm` is called before removal. Confirm removes the task and cancel preserves it. Both paths are tested. | Pass |
-| FR-5 Filter tasks | All Tasks initializes as selected. Derived filtering provides All, Active, and Completed views without mutating the task array. | Pass |
-| FR-6 Task data lifetime | Tasks use React local state and are not stored in Local Storage or other persistence. | Pass |
+The existing implementation has documented verification
+evidence, and both limitations remain explicitly disclosed.
 
-No functional requirement is blocked. The implementation should continue to preserve task order while completing and filtering.
+**Approval scope:**
+- Accepted for the current capstone baseline only.
+- Both limitations remain unresolved.
+- NFR-2 is not considered fully compliant.
+- No application code changes are approved.
+- This decision does not constitute final PR merge
+  or production release approval.
 
-## 4. Non-Functional Requirement Verification
+## 2. Executable Evidence
 
-| Requirement | Verification | Status |
-|---|---|---|
-| NFR-1 Desktop layout | Constrained task app width and task actions are usable on desktop. | Pass |
-| NFR-1 Tablet layout | Tablet breakpoint reduces spacing and maximum width. | Pass |
-| NFR-1 Mobile layout | The below-640px layout uses a single-column form, stacked filters, stacked task content/actions, and wrapping. | Pass |
-| NFR-1 No horizontal scrolling | Browser verification at 320px returned document and body widths of 320px. Long-title CSS uses `overflow-wrap: anywhere` and `word-break: break-word`. | Pass |
-| NFR-2 Invalid input stability | Empty, whitespace-only, overlength, and duplicate inputs return feedback and do not mutate state. | Pass |
-| NFR-2 Unexpected error handling | No React Error Boundary or application-level fallback is currently implemented. | Needs Follow-up |
-| NFR-2 Validation feedback | Validation feedback uses a clear visible `role="alert"` element and clears after editing or successful creation. | Pass |
-| NFR-3 Accessibility scope | No additional accessibility requirements were defined. Semantic form labels and `aria-pressed` filter state are present. | Pass |
+- `npm run test:run -- src/App.test.jsx`: 1 test file passed; 15 tests passed; 0 failed.
+- `npm run test:run`: 1 test file passed; 15 tests passed; 0 failed.
+- `npm run lint`: passed with exit code 0 and no findings.
+- `npm run build`: passed with exit code 0; Vite 8.4.1 transformed 17 modules and produced dist assets.
+- Browser server: Vite started at `http://127.0.0.1:5173/`.
+- Browser: headless Chrome DevTools Protocol at 320px, 768px, and 1280px.
 
-## 5. Content Quality Check
+## 3. Browser/Viewport Evidence
 
-### Requirements Traceability
+At 320px:
+- innerWidth 320; document scrollWidth 320; body scrollWidth 320.
+- Mobile layout used one 296px form column and one 296px filter column.
+- With a newly submitted 100-character unbroken title, document and body widths remained 320px; task item width was 296px; title used overflow-wrap: anywhere; task count was 1.
 
-- Requirements are traceable to implementation behavior in `App.jsx`.
-- Automated tests cover the acceptance-critical add, validation, complete, delete, filter, and empty-state behaviors.
-- Browser verification covers the initial UI and 320px overflow check.
-- Remaining traceability gaps are the lack of a browser-tested Error Boundary and tablet/desktop visual screenshots in this verification run.
+At 768px:
+- innerWidth, document scrollWidth, and body scrollWidth were all 768px.
+- Form columns were 609.906px and 106.094px.
+- Initial All Tasks empty state was visible.
 
-### Architecture Alignment
+At 1280px:
+- innerWidth, document scrollWidth, and body scrollWidth were all 1280px.
+- Form columns were 945.391px and 114.609px.
+- Initial All Tasks empty state was visible.
 
-- React local state remains the source of truth for tasks, title input, validation feedback, and filter state.
-- New tasks are prepended and filtering derives from the same ordered array.
-- Task completion uses immutable mapping and completed tasks cannot reopen.
-- Confirmation is implemented with the browser-native `window.confirm` API as described by the architecture.
-- Task titles are rendered as text nodes, with no HTML injection path.
-- Vitest, React Testing Library, and jsdom provide the test boundary planned by the implementation plan.
+These results demonstrate no horizontal overflow at the three requested widths. Browser interaction screenshots were not captured, but the repeatable Chrome CDP measurements and DOM/layout values above are direct browser evidence.
 
-### Design Review Findings Resolution
+## 4. Requirement Traceability
 
-- Initial All Tasks filter: **Resolved**.
-- Functional state mutation: **Resolved** for add, complete, and delete.
-- Trimmed and case-insensitive duplicate validation: **Resolved**.
-- ID collision handling: **Resolved with crypto UUID and fallback**.
-- Filtered derived state and empty states: **Resolved**.
-- Validation feedback clearing: **Resolved**.
-- Responsive breakpoints and overflow prevention: **Resolved**.
-- Automated test coverage: **Resolved**.
-- React Error Boundary: **Not resolved**.
-- Confirmation API exception handling: **Not resolved**.
-- Production CSP/deployment policy: **Deferred until a hosting target exists**, consistent with the review.
-- Persistence, authentication, editing, reopening, and backend features: **Deferred by scope**.
+| Requirement | Implementation evidence | Test/browser evidence | Status |
+|---|---|---|---|
+| FR-1 Add task | src/App.jsx trims, validates, duplicates, prepends, activates, and clears input | src/App.test.jsx tests trimming, empty/whitespace, mixed-case duplicates, 100/101 boundaries, newest-first, and clearing | Pass |
+| FR-2 View tasks | src/App.jsx renders vertical list, status, newest-first state, and filter-specific empty states | src/App.test.jsx verifies newest-first, status, and all/active/completed empty states | Pass |
+| FR-3 Complete task | src/App.jsx maps the selected task to completed=true and suppresses the Complete action | src/App.test.jsx verifies completion, status, and action removal | Pass |
+| FR-4 Delete task | src/App.jsx calls window.confirm and removes only after confirmation | src/App.test.jsx verifies confirm and cancel calls and state outcomes | Pass |
+| FR-5 Filter tasks | src/App.jsx initializes all and derives the active/completed views | src/App.test.jsx verifies default and all filter transitions | Pass |
+| FR-6 Session lifetime | src/App.jsx uses React local state and no persistence API | Source inspection and test setup confirm no storage usage | Pass |
+| NFR-1 Responsive design | src/App.css provides desktop, tablet, and mobile breakpoints and overflow wrapping | Chrome CDP verified 320/768/1280 with no horizontal scroll | Pass |
+| NFR-2 Stability/error handling | Validation prevents invalid mutations and supplies role=alert feedback | 15 component tests cover invalid input and state stability | Pass with known limitation |
+| NFR-3 Accessibility scope | No additional requirements were defined; semantic label, aria-pressed, and role=alert are present | Source and test inspection | Pass / in scope only |
 
-The peer-review report's earlier statement that no test framework existed is superseded by the current test evidence.
+## 5. Residual Risks and Gaps
 
-## 6. Verification Evidence
+- An application-level React Error Boundary is absent. It was identified in design-review.md and review-report.md and remains unresolved; it is a NFR-2 follow-up rather than an invalid-input failure.
+- src/App.jsx does not catch exceptions thrown by window.confirm. A thrown confirm API call could escape the delete handler.
+- The automated suite has no direct test for a throwing window.confirm or Error Boundary fallback.
+- Browser evidence did not capture responsive screenshots. Direct viewport and DOM measurements are recorded above.
+- No browser-driven test evidence was used for confirm/cancel deletion; this behavior is covered by mocked window.confirm in Vitest and is traceable in src/App.test.jsx.
+- The existing verification report prior to this run contained an older PR-readiness recommendation; this report only records observed evidence and does not establish merge or release sign-off.
 
-- `npm run test:run`: 1 test file passed, 15 tests passed, 0 failed.
-- `npm run lint`: completed successfully with no ESLint findings.
-- `npm run build`: completed successfully; Vite transformed 17 modules and produced the production bundle.
-- Browser check at `http://localhost:5173/`: initial All Tasks view displayed and the 320px viewport returned `document.documentElement.clientWidth = 320`, `scrollWidth = 320`, and `bodyScrollWidth = 320`.
-- Test evidence source: [src/App.test.jsx](src/App.test.jsx).
-- Vitest configuration source: [vite.config.js](vite.config.js).
-- Test setup source: [src/test/setup.js](src/test/setup.js).
+## 6. Human Review Questions
 
-## 7. Overall Verification Status
+    - **Resolved for the current capstone baseline:** The human reviewer accepts the missing Error Boundary and confirm-API exception handling as documented, unresolved limitations. NFR-2 remains partially compliant. This decision does not constitute production release approval.
+    - Should browser screenshots or a browser automation suite be added before release evidence is finalized?
 
-**Status: Ready for PR Creation**
 
-The functional requirements are implemented and 15 automated integration tests pass. ESLint and the production build pass. The responsive implementation was verified at 320px with no horizontal overflow.
-
-The remaining Error Boundary and defensive handling for an exception thrown by `window.confirm` are residual implementation hardening items. They should be addressed in a focused follow-up or a pre-merge maintenance task if required by the NFR-2 interpretation for unexpected runtime failures. They do not block PR creation for this capstone scope because the core acceptance workflows, validation behavior, confirmation behavior, filters, responsive layout, tests, lint, and build are all verified.
-
-The PR should include this verification report and the test suite as evidence.
+    No PR wording, merge, or final sign-off was updated.
