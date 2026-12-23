@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "node .github/hook-scripts/pre-tool-safety.cjs"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "node .github/hook-scripts/post-tool-audit.cjs"
+      }
+    ]
+  }
+}
