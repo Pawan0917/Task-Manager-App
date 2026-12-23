@@ -7,7 +7,7 @@ This application allows users to manage daily tasks through a simple and respons
 Features
 Add new tasks
 View task list
-Mark tasks as complete/incomplete
+Mark active tasks as complete
 Delete tasks
 Filter tasks by status
 Responsive design for desktop, tablet, and mobile devices
@@ -34,7 +34,7 @@ Task Manager App
 Functional Requirements
 Create tasks
 View task list
-Mark tasks complete/incomplete
+Mark active tasks complete
 Delete tasks
 Filter tasks
 Future Enhancements
