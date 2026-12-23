@@ -10,6 +10,32 @@ Verification was performed against requirements.md, architecture.md, design-revi
 
 The functional workflows and required automated/build checks pass. The remaining NFR-2 Error Boundary and confirm-API exception-handling items are unresolved implementation hardening gaps, not acceptance failures established for the browser and test evidence in this run.
 
+### Human-Approved Baseline Decision
+
+**Human decision:** Accepted with known limitations
+
+The human reviewer accepts the following unresolved
+limitations for the current Task Manager Agentic SDLC
+Capstone baseline:
+
+1. Missing application-level React Error Boundary.
+2. Missing exception handling around `window.confirm`.
+
+**Rationale:**
+The primary objective of this capstone is to demonstrate
+the complete GitHub Copilot Agentic SDLC workflow.
+
+The existing implementation has documented verification
+evidence, and both limitations remain explicitly disclosed.
+
+**Approval scope:**
+- Accepted for the current capstone baseline only.
+- Both limitations remain unresolved.
+- NFR-2 is not considered fully compliant.
+- No application code changes are approved.
+- This decision does not constitute final PR merge
+  or production release approval.
+
 ## 2. Executable Evidence
 
 - `npm run test:run -- src/App.test.jsx`: 1 test file passed; 15 tests passed; 0 failed.
@@ -63,7 +89,8 @@ These results demonstrate no horizontal overflow at the three requested widths. 
 
 ## 6. Human Review Questions
 
-- Is the absence of an Error Boundary and confirm-API exception boundary acceptable for this release, or should they block completion under NFR-2?
-- Should browser screenshots or a browser automation suite be added before release evidence is finalized?
+    - **Resolved for the current capstone baseline:** The human reviewer accepts the missing Error Boundary and confirm-API exception handling as documented, unresolved limitations. NFR-2 remains partially compliant. This decision does not constitute production release approval.
+    - Should browser screenshots or a browser automation suite be added before release evidence is finalized?
 
-No PR wording, merge, or final sign-off was updated.
+
+    No PR wording, merge, or final sign-off was updated.
